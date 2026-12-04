@@ -1,0 +1,1653 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Juridiquiz – Estudar por questões pode ser mágico</title>
+<meta name="description" content="Questões de certo e errado, ligas, duelos e missões num reino medieval. Estude Direito e concursos com constância e diversão.">
+<meta name="theme-color" content="#050b1d">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Luckiest+Guy&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<!-- [CAMPANHA] colar aqui o Pixel da Meta / GA4 quando for ao ar -->
+<style>
+:root{--bg:#050b1d;--bg2:#08112b;--bg3:#0d1838;--card:#0a1430;--ln:#22315a;--tx:#e8edf8;--mu:#9aa8c7;--gold:#facc15;--goldsh:#a16207;--blue:#2563eb;--ok:#4ade80;--err:#f87171}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font:400 17px/1.55 Roboto,system-ui,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Fredoka,sans-serif;line-height:1.08;letter-spacing:.2px}
+a{color:inherit}
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 20px}
+section{position:relative}
+.gold{color:var(--gold)}
+/* estrelas douradas de fundo (mesmo motivo do login) */
+.stars{background-image:radial-gradient(circle,rgba(250,204,21,.7) 0 1.1px,transparent 1.7px),radial-gradient(circle,rgba(250,204,21,.5) 0 1px,transparent 1.5px),radial-gradient(circle,rgba(250,204,21,.6) 0 1.4px,transparent 2px);background-size:137px 109px,89px 151px,181px 127px;background-position:23px 31px,61px 12px,97px 73px}
+/* botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 30px;border:0;border-radius:16px;background:var(--gold);color:#0b1020;font:600 19px Fredoka,sans-serif;letter-spacing:.4px;text-decoration:none;cursor:pointer;box-shadow:0 5px 0 var(--goldsh),0 14px 34px rgba(250,204,21,.28);transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--goldsh)}
+.btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.btn.ghost{background:transparent;color:var(--tx);box-shadow:none;border:2px solid var(--ln)}
+.btn.ghost:hover{border-color:var(--gold);color:var(--gold)}
+.btn.big{min-height:64px;padding:0 34px;font-size:21px}
+.btn{white-space:nowrap}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #60a5fa;outline-offset:3px;border-radius:12px}
+/* topo */
+.top{position:sticky;top:0;z-index:30;background:rgba(5,11,29,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.wm{font:400 27px "Luckiest Guy",Fredoka,sans-serif;letter-spacing:.5px;text-decoration:none;color:#f8fafc;text-shadow:0 3px 0 #0b1020}
+.wm b{color:var(--gold);font-weight:400}
+.top .btn{min-height:42px;padding:0 20px;font-size:16px;border-radius:12px;box-shadow:0 3px 0 var(--goldsh)}
+/* hero */
+.hero{padding:34px 0 40px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 55% at 78% 40%,rgba(37,99,235,.22),transparent 70%);pointer-events:none}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;align-items:center;position:relative}
+.kick{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border:1px solid var(--ln);border-radius:999px;background:rgba(13,24,56,.7);color:#cbd5f1;font:500 14px Roboto,sans-serif}
+.kick i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px rgba(74,222,128,.18)}
+.hero h1{font-size:clamp(42px,6.4vw,74px);margin:18px 0 16px;text-shadow:0 3px 0 rgba(0,0,0,.35)}
+.hero h1 em{font-style:normal;color:var(--gold);position:relative;white-space:nowrap}
+.hero h1 em::after{content:"✦";position:absolute;right:-.62em;top:-.3em;font-size:.45em;animation:tw 1.8s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.7)}}
+.hero p.lead{font-size:clamp(17px,2.2vw,21px);color:#c3cde3;max-width:540px}
+.cta-row{display:flex;flex-wrap:wrap;gap:14px;margin:28px 0 22px}
+.chips{display:flex;flex-wrap:wrap;gap:10px 16px;color:var(--mu);font-size:14.5px}
+.chips span{display:inline-flex;align-items:center;gap:7px}
+.chips svg{width:18px;height:18px;fill:none;stroke:var(--gold);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.stage{position:relative;justify-self:center;width:min(430px,100%);aspect-ratio:1}
+.stage .orb{position:absolute;inset:6% 6% 4%;border-radius:50%;background:radial-gradient(circle at 50% 40%,#1d3a8a 0,#0d1838 62%,transparent 72%);filter:blur(2px)}
+.stage .mg{position:absolute;inset:2% 8% 0;filter:drop-shadow(0 18px 24px rgba(0,0,0,.5))}
+.pop{position:absolute;z-index:2;display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:14px;background:rgba(10,20,48,.92);border:1px solid var(--ln);font:600 15px Fredoka,sans-serif;box-shadow:0 10px 26px rgba(0,0,0,.45);animation:bob 4.5s ease-in-out infinite}
+.pop.p1{top:8%;left:-4%}.pop.p2{top:34%;right:-5%;animation-delay:-1.4s}.pop.p3{bottom:12%;left:-2%;animation-delay:-2.6s}
+.pop b{color:var(--gold)}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+/* títulos de seção */
+.sec{padding:84px 0}
+.eyebrow{display:block;color:var(--gold);font:600 14px Fredoka,sans-serif;letter-spacing:2px;text-transform:uppercase;margin-bottom:12px}
+.sec h2{font-size:clamp(32px,4.6vw,52px);margin-bottom:14px}
+.sec .sub{color:var(--mu);font-size:clamp(17px,2vw,19px);max-width:640px}
+.center{text-align:center}.center .sub{margin:0 auto}
+/* fade entre seções (sem linhas) */
+.fade-b::after{content:"";position:absolute;left:0;right:0;bottom:0;height:90px;background:linear-gradient(to bottom,transparent,var(--bg));pointer-events:none}
+/* demo */
+.demo{background:linear-gradient(to bottom,var(--bg),var(--bg2) 22%,var(--bg2) 78%,var(--bg))}
+.demo .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:44px;align-items:center}
+.qcard{background:var(--card);border:1px solid var(--ln);border-top:3px solid var(--gold);box-shadow:0 22px 60px rgba(0,0,0,.5);border-radius:6px;overflow:hidden}
+.qh{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 20px;background:#0e1b40;font:500 13.5px Roboto,sans-serif;color:var(--mu)}
+.qh b{color:var(--tx);font:700 14px Roboto,sans-serif;letter-spacing:.06em}
+.qdots{display:flex;gap:6px}.qdots i{width:26px;height:6px;border-radius:3px;background:#1c2a55;transition:background .3s}
+.qdots i.on{background:var(--gold)}.qdots i.ok{background:var(--ok)}.qdots i.no{background:var(--err)}
+.qb{padding:22px 22px 8px}
+.qt{font:400 17px/1.65 Roboto,sans-serif;min-height:136px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0 18px}
+.opt{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;border:1px solid var(--ln);border-radius:12px;background:transparent;color:var(--tx);font:600 18px Fredoka,sans-serif;cursor:pointer;transition:background .15s,border-color .15s,transform .1s}
+.opt:hover{background:#111f48;border-color:#3b4f8f}
+.opt:active{transform:scale(.98)}
+.opt[disabled]{cursor:default}.opt[disabled]:hover{background:transparent;border-color:var(--ln)}
+.opt.ok{border-color:var(--ok);background:rgba(74,222,128,.12);color:var(--ok)}
+.opt.no{border-color:var(--err);background:rgba(248,113,113,.12);color:var(--err)}
+.fb{display:none;margin:0 22px 18px;padding:14px 16px;border-radius:12px;font-size:15px;line-height:1.55}
+.fb.show{display:block;animation:up .35s ease both}
+.fb.ok{background:rgba(74,222,128,.1);border:1px solid rgba(74,222,128,.35)}
+.fb.no{background:rgba(248,113,113,.1);border:1px solid rgba(248,113,113,.35)}
+.fb strong{display:block;font:600 18px Fredoka,sans-serif;margin-bottom:3px}
+.fb.ok strong{color:var(--ok)}.fb.no strong{color:var(--err)}
+.fb small{display:block;margin-top:6px;color:var(--mu)}
+@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.qf{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 22px 20px}
+.streak{color:var(--mu);font:500 14px Roboto,sans-serif}.streak b{color:var(--gold);font-family:Fredoka,sans-serif;font-size:17px}
+.next{min-height:44px;padding:0 20px;border:0;border-radius:12px;background:var(--tx);color:#0b1020;font:600 16px Fredoka,sans-serif;cursor:pointer;visibility:hidden}
+.next.show{visibility:visible}
+.result{display:none;text-align:center;padding:30px 22px 26px}
+.result.show{display:block;animation:up .4s ease both}
+.result h3{font-size:30px;margin-bottom:8px}.result p{color:var(--mu);margin-bottom:20px}
+.note{margin-top:12px;color:#6b7a9c;font-size:13px}
+.demo ul{list-style:none;margin:22px 0 0;display:grid;gap:12px}
+.demo li{display:flex;gap:12px;color:#c3cde3}
+.demo li svg{flex:none;width:22px;height:22px;margin-top:2px;fill:none;stroke:var(--gold);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+/* como funciona */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:44px}
+.step{position:relative;padding:28px 24px 26px;border-radius:20px;background:linear-gradient(160deg,var(--bg3),var(--card));border:1px solid var(--ln)}
+.step .n{position:absolute;top:-20px;left:22px;width:42px;height:42px;display:grid;place-items:center;border-radius:50%;background:var(--gold);color:#0b1020;font:700 22px Fredoka,sans-serif;box-shadow:0 4px 0 var(--goldsh)}
+.step h3{font-size:24px;margin:8px 0 8px}.step p{color:var(--mu);font-size:16px}
+/* recursos */
+.feat{background:linear-gradient(to bottom,var(--bg),var(--bg2) 15%,var(--bg2) 85%,var(--bg))}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+.fc{padding:26px 24px;border-radius:20px;background:rgba(10,20,48,.75);border:1px solid var(--ln);transition:transform .2s,border-color .2s}
+.fc:hover{transform:translateY(-4px);border-color:#3b4f8f}
+.fc .ic{width:54px;height:54px;display:grid;place-items:center;border-radius:16px;background:#14234f;font-size:28px;margin-bottom:16px}
+.fc h3{font-size:22px;margin-bottom:6px}.fc p{color:var(--mu);font-size:15.5px}
+.fc.hot{background:linear-gradient(160deg,#1a2a62,#0d1838);border-color:#3b4f8f}
+/* reino */
+.reino{overflow:hidden}
+.chars{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:46px}
+.ch{text-align:center;padding:18px 14px 22px;border-radius:22px;background:rgba(10,20,48,.7);border:1px solid var(--ln)}
+.ch .art{width:100%;aspect-ratio:400/450;margin-bottom:8px}
+.ch h3{font-size:21px}.ch .role{display:inline-block;margin:6px 0 8px;padding:3px 12px;border-radius:999px;font:600 12.5px Fredoka,sans-serif;letter-spacing:.5px}
+.role.g{background:rgba(74,222,128,.14);color:var(--ok)}.role.v{background:rgba(248,113,113,.14);color:var(--err)}
+.ch p{color:var(--mu);font-size:14.5px}
+.story{margin:40px auto 0;max-width:720px;text-align:center;font:500 clamp(20px,2.6vw,26px)/1.4 Fredoka,sans-serif;color:#dbe4f7}
+/* meses */
+.months{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:34px}
+.mo{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;background:#0e1b40;border:1px solid var(--ln);font:500 15px Roboto,sans-serif;color:#cbd5f1}
+/* comparação */
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:44px}
+.col{padding:30px 28px;border-radius:22px;border:1px solid var(--ln);background:rgba(10,20,48,.6)}
+.col h3{font-size:24px;margin-bottom:16px}
+.col ul{list-style:none;display:grid;gap:13px}
+.col li{display:flex;gap:12px;font-size:16.5px;color:#c3cde3}
+.col li::before{content:"✕";flex:none;color:var(--err);font-weight:700}
+.col.yes{background:linear-gradient(160deg,#16275c,#0d1838);border-color:#3b4f8f;box-shadow:0 0 0 1px rgba(250,204,21,.25),0 20px 50px rgba(37,99,235,.18)}
+.col.yes li::before{content:"✓";color:var(--ok)}
+.col.yes h3{color:var(--gold)}
+/* faq */
+.faq{max-width:780px;margin:40px auto 0;display:grid;gap:12px}
+details{border-radius:16px;background:rgba(10,20,48,.75);border:1px solid var(--ln);overflow:hidden}
+summary{list-style:none;cursor:pointer;padding:18px 22px;font:600 19px Fredoka,sans-serif;display:flex;justify-content:space-between;align-items:center;gap:14px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";flex:none;font-size:26px;color:var(--gold);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 22px 20px;color:var(--mu);font-size:16px}
+/* CTA final */
+.final{padding:90px 0 110px;text-align:center;overflow:hidden;background:linear-gradient(to bottom,var(--bg),var(--bg2))}
+.final::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 50% 60% at 50% 70%,rgba(37,99,235,.28),transparent 70%);pointer-events:none}
+.final .wrap{position:relative}
+.final .mg{width:min(230px,56vw);aspect-ratio:400/450;margin:0 auto -6px;filter:drop-shadow(0 16px 22px rgba(0,0,0,.5))}
+.final h2{font-size:clamp(34px,5.4vw,60px);margin-bottom:14px}
+.final p{color:#c3cde3;font-size:19px;margin:0 auto 30px;max-width:560px}
+.final .mini{margin-top:18px;color:var(--mu);font-size:14.5px}
+footer{padding:28px 0 100px;background:var(--bg2);color:#7886a8;font-size:14px;text-align:center}
+footer a{color:#9aa8c7;margin:0 8px}
+/* barra fixa mobile */
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(to bottom,rgba(5,11,29,0),rgba(5,11,29,.96) 38%);transform:translateY(120%);transition:transform .3s;display:none}
+.sticky.show{transform:none}
+.sticky .btn{width:100%;min-height:54px}
+/* revelar ao rolar */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.rv.in{opacity:1;transform:none}
+/* logo + mago (copiados da introdução e das cenas) */
+.logo-svg{width:100%;height:auto;display:block;overflow:visible}
+.svg-word-juridi,.svg-word-quiz{font-family:"Luckiest Guy","Fredoka","Comic Sans MS",cursive,sans-serif;font-size:86px;letter-spacing:0;dominant-baseline:central}
+.logo-full .svg-letter{fill:#f8fafc}
+.logo-full .svg-word-quiz .svg-letter{fill:#facc15;filter:drop-shadow(0 4px 0 #0b1020) drop-shadow(0 7px 14px rgba(250,204,21,.25))}
+.wizard-head{animation:floatHead 4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes floatHead{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.logo-full .eye-group{transform-origin:200px 158px;animation:idleBlink 3s ease-in-out infinite}
+@keyframes idleBlink{0%,84%,100%{transform:scaleY(1)}89%{transform:scaleY(.08)}94%{transform:scaleY(1)}}
+.logo-full .star-twinkle-1{animation:twinkleGoldL 3s ease-in-out infinite}
+.logo-full .star-twinkle-2{animation:twinkleGoldL 3s ease-in-out infinite 1s}
+.logo-full .star-twinkle-3{animation:twinkleGoldL 3s ease-in-out infinite 2s}
+@keyframes twinkleGoldL{0%,100%{opacity:.65;filter:drop-shadow(0 0 1px #ffd700)}50%{opacity:1;filter:drop-shadow(0 0 5px #ffea00)}}
+.svg-letter{fill:#f8fafc;filter:drop-shadow(0 4px 0 #0b1020) drop-shadow(0 7px 12px rgba(0,0,0,.55));transform-box:fill-box;transform-origin:center;animation:letterWaveSvg 3.2s ease-in-out infinite;animation-delay:calc(var(--i)*.11s)}
+.svg-letter.q{fill:#facc15;filter:drop-shadow(0 4px 0 #0b1020) drop-shadow(0 7px 14px rgba(250,204,21,.25))}
+@keyframes letterWaveSvg{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-7px) rotate(calc(var(--tilt,1)*1.6deg))}}
+.svg-particle{transform-box:fill-box;transform-origin:center;opacity:0;filter:drop-shadow(0 0 6px rgba(250,204,21,.9));animation:particleOrbitSvg var(--dur,4.2s) ease-in-out infinite;animation-delay:var(--delay,0s)}
+@keyframes particleOrbitSvg{0%{opacity:0;transform:translate(0,10px) scale(.4)}25%{opacity:.95}50%{opacity:.85;transform:translate(var(--dx,12px),var(--dy,-18px)) scale(1.15)}80%{opacity:.4}100%{opacity:0;transform:translate(calc(var(--dx,12px)*-.6),calc(var(--dy,-18px) - 14px)) scale(.35)}}
+.dark-wizard-svg,
+    .king-svg,
+    .queen-svg,
+    .blue-wizard-svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      display: block;
+    }
+.wizard-body {
+      animation: floatWizard 4s ease-in-out infinite;
+      transform-origin: center;
+    }
+.dark-wizard-svg .dark-eye-group {
+      transform-origin: 200px 158px;
+      animation: darkWizardIdleBlink 3s ease-in-out infinite;
+    }
+.dark-wizard-mouth {
+      transform-box: fill-box;
+      transform-origin: center 35%;
+    }
+.staff-group {
+      animation: floatStaff 4s ease-in-out infinite;
+      animation-delay: -0.5s;
+    }
+.orb-glow {
+      animation: pulseOrb 2.5s ease-in-out infinite;
+      transform-origin: 295px 155px;
+    }
+.dark-wizard-svg .star-twinkle-1 {
+      animation: twinkleRed 3s ease-in-out infinite;
+    }
+.dark-wizard-svg .star-twinkle-2 {
+      animation: twinkleRed 3s ease-in-out infinite 1s;
+    }
+.dark-wizard-svg .star-twinkle-3 {
+      animation: twinkleRed 3s ease-in-out infinite 2s;
+    }
+.particle-1 {
+      animation: riseParticle 3.5s ease-in infinite;
+    }
+.particle-2 {
+      animation: riseParticle 4.2s ease-in infinite 1.2s;
+    }
+.particle-3 {
+      animation: riseParticle 3s ease-in infinite 2.1s;
+    }
+.floor-shadow {
+      animation: shadowScale 4s ease-in-out infinite;
+      transform-origin: 200px 415px;
+    }
+.king-body {
+      animation: floatKing 4s ease-in-out infinite;
+      transform-origin: center;
+    }
+.king-eye-group {
+      transform-origin: 200px 158px;
+      animation: kingIdleBlink 3s ease-in-out infinite;
+    }
+.king-mouth {
+      transform-box: fill-box;
+      transform-origin: center 35%;
+    }
+.scepter-group {
+      animation: floatScepter 4s ease-in-out infinite;
+      animation-delay: -0.5s;
+    }
+.king-svg .star-twinkle-1 {
+      animation: twinkleWine 3s ease-in-out infinite;
+    }
+.king-svg .star-twinkle-2 {
+      animation: twinkleWine 3s ease-in-out infinite 1s;
+    }
+.king-svg .star-twinkle-3 {
+      animation: twinkleWine 3s ease-in-out infinite 2s;
+    }
+.king-particle-1 {
+      animation: riseParticle 3.5s ease-in infinite;
+    }
+.king-particle-2 {
+      animation: riseParticle 4.2s ease-in infinite 1.2s;
+    }
+.king-particle-3 {
+      animation: riseParticle 3s ease-in infinite 2.1s;
+    }
+.king-particle-4 {
+      animation: riseParticle 3.8s ease-in infinite 0.6s;
+    }
+.queen-body {
+      animation: floatQueen 4s ease-in-out infinite;
+      transform-origin: center;
+    }
+.queen-svg .queen-eye-group {
+      transform-origin: 200px 157px;
+      animation: queenIdleBlink 3s ease-in-out infinite;
+    }
+.queen-mouth {
+      transform-box: fill-box;
+      transform-origin: center 40%;
+    }
+.wand-scepter-group {
+      animation: floatWandScepter 4s ease-in-out infinite;
+      animation-delay: -0.5s;
+    }
+.queen-svg .star-twinkle-1 {
+      animation: twinkleGoldQueen 3s ease-in-out infinite;
+    }
+.queen-svg .star-twinkle-2 {
+      animation: twinkleGoldQueen 3s ease-in-out infinite 1s;
+    }
+.queen-svg .star-twinkle-3 {
+      animation: twinkleGoldQueen 3s ease-in-out infinite 2s;
+    }
+.queen-particle-1 {
+      animation: riseParticle 3.5s ease-in infinite;
+    }
+.queen-particle-2 {
+      animation: riseParticle 4.2s ease-in infinite 1.2s;
+    }
+.queen-particle-3 {
+      animation: riseParticle 3s ease-in infinite 2.1s;
+    }
+.queen-particle-4 {
+      animation: riseParticle 3.8s ease-in infinite 0.6s;
+    }
+.blue-wizard-svg .blue-eye-group {
+      transform-origin: 200px 158px;
+      animation: blueWizardIdleBlink 3s ease-in-out infinite;
+    }
+.blue-wizard-mouth {
+      transform-box: fill-box;
+      transform-origin: center 35%;
+    }
+.blue-wizard-svg .star-twinkle-1 {
+      animation: twinkleGold 3s ease-in-out infinite;
+    }
+.blue-wizard-svg .star-twinkle-2 {
+      animation: twinkleGold 3s ease-in-out infinite 1s;
+    }
+.blue-wizard-svg .star-twinkle-3 {
+      animation: twinkleGold 3s ease-in-out infinite 2s;
+    }
+@keyframes twinkleGold {
+      0%, 100% {
+        opacity: 0.65;
+        filter: drop-shadow(0 0 1px #ffd700);
+      }
+      50% {
+        opacity: 1;
+        filter: drop-shadow(0 0 5px #ffea00);
+      }
+    }
+@keyframes floatWizard {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+@keyframes darkWizardIdleBlink {
+      0%, 84%, 100% {
+        transform: scaleY(1);
+      }
+      89% {
+        transform: scaleY(0.08);
+      }
+      94% {
+        transform: scaleY(1);
+      }
+    }
+@keyframes floatStaff {
+      0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+      }
+      50% {
+        transform: translateY(-14px) rotate(1.5deg);
+      }
+    }
+@keyframes pulseOrb {
+      0%, 100% {
+        transform: scale(1);
+        opacity: 0.7;
+      }
+      50% {
+        transform: scale(1.25);
+        opacity: 1;
+      }
+    }
+@keyframes twinkleRed {
+      0%, 100% {
+        opacity: 0.65;
+        filter: drop-shadow(0 0 1px #7f1d1d);
+      }
+      50% {
+        opacity: 1;
+        filter: drop-shadow(0 0 5px #991b1b);
+      }
+    }
+@keyframes riseParticle {
+      0% {
+        transform: translateY(0px) scale(0.5);
+        opacity: 0;
+      }
+      30% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-45px) scale(1.1);
+        opacity: 0;
+      }
+    }
+@keyframes shadowScale {
+      0%, 100% {
+        transform: scaleX(1);
+        opacity: 0.5;
+      }
+      50% {
+        transform: scaleX(0.85);
+        opacity: 0.3;
+      }
+    }
+@keyframes floatKing {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+@keyframes kingIdleBlink {
+      0%, 84%, 100% {
+        transform: scaleY(1);
+      }
+      89% {
+        transform: scaleY(0.08);
+      }
+      94% {
+        transform: scaleY(1);
+      }
+    }
+@keyframes floatScepter {
+      0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+      }
+      50% {
+        transform: translateY(-14px) rotate(1.5deg);
+      }
+    }
+@keyframes twinkleWine {
+      0%, 100% {
+        opacity: 0.65;
+        filter: drop-shadow(0 0 1px #58111a);
+      }
+      50% {
+        opacity: 1;
+        filter: drop-shadow(0 0 5px #881337);
+      }
+    }
+@keyframes floatQueen {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+@keyframes queenIdleBlink {
+      0%, 84%, 100% {
+        transform: scaleY(1);
+      }
+      89% {
+        transform: scaleY(0.08);
+      }
+      94% {
+        transform: scaleY(1);
+      }
+    }
+@keyframes floatWandScepter {
+      0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+      }
+      50% {
+        transform: translateY(-14px) rotate(1.5deg);
+      }
+    }
+@keyframes twinkleGoldQueen {
+      0%, 100% {
+        opacity: 0.65;
+        filter: drop-shadow(0 0 1px #eab308);
+      }
+      50% {
+        opacity: 1;
+        filter: drop-shadow(0 0 5px #fef08a);
+      }
+    }
+@keyframes blueWizardIdleBlink {
+      0%, 84%, 100% {
+        transform: scaleY(1);
+      }
+      89% {
+        transform: scaleY(0.08);
+      }
+      94% {
+        transform: scaleY(1);
+      }
+    }
+.herologo{width:min(420px,88%);margin:0 0 8px -6px}
+.herologo .logo-full{width:100%}
+@media (max-width:900px){
+  .hero .wrap{grid-template-columns:1fr;gap:6px}
+  .stage{width:min(340px,86%);margin-top:6px}
+  .demo .wrap{grid-template-columns:1fr;gap:30px}
+  .steps,.grid{grid-template-columns:1fr 1fr}
+  .chars{grid-template-columns:1fr 1fr}
+  .cmp{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .wrap{padding:0 18px}
+  .hero{padding:22px 0 26px}
+  .sec{padding:64px 0}
+  .steps,.grid{grid-template-columns:1fr}
+  .steps{gap:32px}
+  .cta-row .btn{width:100%}
+  .btn.big{font-size:18.5px;padding:0 20px}
+  .opts{gap:10px}
+  .pop{font-size:13.5px;padding:7px 11px}
+  .pop.p1{left:0}.pop.p2{right:0}.pop.p3{left:0}
+  .sticky{display:block}
+  .top .btn{display:none}
+  .qt{min-height:150px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="wm" href="#topo" aria-label="Juridiquiz">JURIDI<b>QUIZ</b></a>
+    <a class="btn" href="#" data-cta="topo">Criar minha conta</a>
+  </div>
+</header>
+
+<main id="topo">
+<!-- ================= HERO ================= -->
+<section class="hero stars">
+  <div class="wrap">
+    <div>
+      <span class="kick"><i></i>Para concurseiros e estudantes de Direito</span>
+      <h1>Estudar por questões pode ser <em>mágico</em>.</h1>
+      <p class="lead">Resolva questões de certo e errado, suba de liga, cumpra missões e vença duelos em um reino medieval. Chega de estudar por obrigação: aqui a constância vira vício bom.</p>
+      <div class="cta-row">
+        <a class="btn big" href="#" data-cta="hero">Começar minha jornada <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn ghost" href="#teste">Testar uma questão</a>
+      </div>
+      <div class="chips">
+        <span><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Leva poucos segundos</span>
+        <span><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Funciona no celular</span>
+        <span><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Sem enrolação</span>
+      </div>
+    </div>
+    <div class="stage" aria-hidden="true">
+      <div class="orb"></div>
+      <div class="mg"><svg class="blue-wizard-svg" viewBox="0 0 400 450" xmlns="http://www.w3.org/2000/svg" aria-label="Mago Memorium">
+          <defs>
+            <linearGradient id="blueSceneRobeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#13387c" />
+              <stop offset="50%" stop-color="#1d4ed8" />
+              <stop offset="100%" stop-color="#102a5c" />
+            </linearGradient>
+
+            <linearGradient id="blueSceneHatGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#2563eb" />
+              <stop offset="60%" stop-color="#1e40af" />
+              <stop offset="100%" stop-color="#172554" />
+            </linearGradient>
+
+            <radialGradient id="blueSceneOrbGrad" cx="40%" cy="40%" r="60%">
+              <stop offset="0%" stop-color="#ffffff" />
+              <stop offset="35%" stop-color="#7dd3fc" />
+              <stop offset="80%" stop-color="#0284c7" />
+              <stop offset="100%" stop-color="#0369a1" />
+            </radialGradient>
+
+            <polygon id="blue-scene-tiny-star" points="0,-6 1.8,-1.8 6,0 1.8,1.8 0,6 -1.8,1.8 -6,0 -1.8,-1.8" fill="#facc15" />
+          </defs>
+
+          <ellipse class="floor-shadow" cx="200" cy="415" rx="75" ry="12" fill="#05070c" />
+
+          <g class="wizard-body">
+            <path d="M135 200 L105 385 L295 385 L265 200 Z" fill="#0f234a" />
+            <path d="M145 195 L115 390 L285 390 L255 195 Z" fill="url(#blueSceneRobeGrad)" />
+
+            <path d="M175 215 L165 390" stroke="#102a5c" stroke-width="3" stroke-linecap="round" />
+            <path d="M225 215 L235 390" stroke="#102a5c" stroke-width="3" stroke-linecap="round" />
+            <path d="M165 195 L200 245 L235 195" fill="none" stroke="#eab308" stroke-width="4" stroke-linejoin="round" />
+
+            <rect x="136" y="275" width="128" height="14" rx="4" fill="#0f172a" />
+            <rect x="190" y="272" width="20" height="20" rx="3" fill="none" stroke="#facc15" stroke-width="3" />
+
+            <use href="#blue-scene-tiny-star" x="155" y="245" class="star-twinkle-1" transform="scale(0.9)" />
+            <use href="#blue-scene-tiny-star" x="242" y="240" class="star-twinkle-2" transform="scale(0.85)" />
+            <use href="#blue-scene-tiny-star" x="148" y="320" class="star-twinkle-3" transform="scale(1.1)" />
+            <use href="#blue-scene-tiny-star" x="182" y="345" class="star-twinkle-1" transform="scale(0.8)" />
+            <use href="#blue-scene-tiny-star" x="218" y="315" class="star-twinkle-2" transform="scale(1)" />
+            <use href="#blue-scene-tiny-star" x="252" y="355" class="star-twinkle-3" transform="scale(0.9)" />
+            <use href="#blue-scene-tiny-star" x="160" y="372" class="star-twinkle-2" transform="scale(0.75)" />
+            <use href="#blue-scene-tiny-star" x="235" y="375" class="star-twinkle-1" transform="scale(0.85)" />
+
+            <path d="M148 202 Q115 240 140 275 L162 265 Q148 240 165 215 Z" fill="#1e40af" />
+            <circle cx="152" cy="272" r="10" fill="#e2b49a" />
+
+            <path d="M252 202 Q285 225 292 250 L272 258 Q265 235 242 215 Z" fill="#1e40af" />
+            <circle cx="285" cy="252" r="10" fill="#e2b49a" />
+
+            <path d="M155 145 Q142 195 152 230 L248 230 Q258 195 245 145 Z" fill="#cbd5e1" />
+            <rect x="168" y="128" width="64" height="68" rx="28" fill="#e2b49a" />
+            <circle cx="166" cy="162" r="7" fill="#d4a083" />
+            <circle cx="234" cy="162" r="7" fill="#d4a083" />
+
+            <!-- Olhos com mesma animação de piscada -->
+            <g class="blue-eye-group">
+              <ellipse cx="185" cy="158" rx="6" ry="4" fill="#ffffff" />
+              <circle cx="186" cy="158" r="2.8" fill="#1e293b" />
+              <path
+                id="blueLeftEyelid"
+                d="M179 155 Q185 153.5 191 155"
+                fill="none"
+                stroke="#c68e70"
+                stroke-width="2.4"
+                stroke-linecap="round"
+              />
+
+              <ellipse cx="215" cy="158" rx="6" ry="4" fill="#ffffff" />
+              <circle cx="214" cy="158" r="2.8" fill="#1e293b" />
+              <path
+                id="blueRightEyelid"
+                d="M209 155 Q215 153.5 221 155"
+                fill="none"
+                stroke="#c68e70"
+                stroke-width="2.4"
+                stroke-linecap="round"
+              />
+            </g>
+
+            <!-- Sobrancelhas (alternam entre receptivas e franzidas/sérias) -->
+            <path
+              id="blueLeftBrow"
+              d="M175 146 Q184.5 142 193.5 146.5"
+              fill="none"
+              stroke="#94a3b8"
+              stroke-width="4"
+              stroke-linecap="round"
+            />
+            <path
+              id="blueRightBrow"
+              d="M225 146 Q215.5 142 206.5 146.5"
+              fill="none"
+              stroke="#94a3b8"
+              stroke-width="4"
+              stroke-linecap="round"
+            />
+            <!-- Ruga de expressão entre as sobrancelhas (visível no modo sério) -->
+            <path
+              id="blueBrowCrease"
+              d="M198 148 L198 154 M202 148 L202 154"
+              stroke="#b87d60"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              opacity="0"
+            />
+
+            <!-- Nariz definido -->
+            <path
+              id="blueNose"
+              d="M200 156 L197.5 169 Q200 171 202.5 170"
+              fill="none"
+              stroke="#b87d60"
+              stroke-width="2.4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+
+            <!-- Barba Longa -->
+            <path d="M168 172 Q165 225 200 265 Q235 225 232 172 Q215 185 200 185 Q185 185 168 172 Z" fill="#f1f5f9" />
+            <path d="M185 195 Q190 230 200 255 M215 195 Q210 230 200 255" fill="none" stroke="#cbd5e1" stroke-width="2" />
+
+            <!-- Bigode (alterna entre receptivo e caído/sério) -->
+            <path
+              id="blueMustache"
+              d="M178 180 Q189 175 200 178 Q211 175 222 180 Q211 184 200 180 Q189 184 178 180 Z"
+              fill="#e2e8f0"
+            />
+
+            <!-- Boca (alterna entre pequeno sorriso e linha firme/séria) -->
+            <path
+              class="blue-wizard-mouth"
+              id="blueWizardMouth"
+              d="M192.5 183.5 Q200 188.5 207.5 183.5"
+              fill="none"
+              stroke="#7c4d3b"
+              stroke-width="2.5"
+              stroke-linecap="round"
+            />
+
+            <g>
+              <ellipse cx="200" cy="134" rx="78" ry="16" fill="#172554" />
+              <ellipse cx="200" cy="132" rx="76" ry="14" fill="#1e40af" />
+              <path d="M148 132 L188 45 Q196 32 215 48 L242 72 L222 72 L252 132 Z" fill="url(#blueSceneHatGrad)" />
+              <path d="M151 124 Q200 134 249 124 L251 131 Q200 141 149 131 Z" fill="#eab308" />
+
+              <use href="#blue-scene-tiny-star" x="195" y="65" class="star-twinkle-2" transform="scale(0.85)" />
+              <use href="#blue-scene-tiny-star" x="178" y="95" class="star-twinkle-1" transform="scale(1)" />
+              <use href="#blue-scene-tiny-star" x="215" y="102" class="star-twinkle-3" transform="scale(0.9)" />
+              <use href="#blue-scene-tiny-star" x="196" y="114" class="star-twinkle-1" transform="scale(0.75)" />
+            </g>
+          </g>
+
+          <g class="staff-group">
+            <line x1="295" y1="175" x2="282" y2="395" stroke="#451a03" stroke-width="7" stroke-linecap="round" />
+            <line x1="294" y1="175" x2="281" y2="395" stroke="#78350f" stroke-width="3" stroke-linecap="round" />
+            <path d="M285 172 Q295 182 305 172" fill="none" stroke="#eab308" stroke-width="4" stroke-linecap="round" />
+            <circle class="orb-glow" cx="295" cy="155" r="22" fill="#38bdf8" opacity="0.4" />
+            <circle cx="295" cy="155" r="14" fill="url(#blueSceneOrbGrad)" />
+            <circle class="particle-1" cx="285" cy="135" r="2.5" fill="#fde047" />
+            <circle class="particle-2" cx="305" cy="140" r="2" fill="#7dd3fc" />
+            <circle class="particle-3" cx="295" cy="130" r="3" fill="#fef08a" />
+          </g>
+        </svg></div>
+      <div class="pop p1">✅ Acertou! <b>+10 XP</b></div>
+      <div class="pop p2">🔥 <b>12</b> dias de ofensiva</div>
+      <div class="pop p3">🛡️ Subiu de liga!</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TESTE A QUESTÃO ================= -->
+<section class="sec demo" id="teste">
+  <div class="wrap">
+    <div class="rv">
+      <span class="eyebrow">Teste agora</span>
+      <h2>3 questões. 30 segundos. Sinta a diferença.</h2>
+      <p class="sub">Sem cadastro, sem pegadinha. Responda como numa prova de certo e errado e veja como o reino reage.</p>
+      <ul>
+        <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Gabarito comentado para aprender com cada erro</li>
+        <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Ofensiva, XP e moedas a cada resposta</li>
+        <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>Questões curtas, perfeitas para estudar em qualquer fila</li>
+      </ul>
+      <p class="note">Questões de demonstração. No reino há muito mais.</p>
+    </div>
+
+    <div class="qcard rv" id="quiz" aria-live="polite">
+      <div class="qh"><span><b>QUESTÃO <span id="qn">1</span>/3</b> · Direito Constitucional</span><div class="qdots" id="qd"><i class="on"></i><i></i><i></i></div></div>
+      <div id="qbody">
+        <div class="qb"><p class="qt" id="qt"></p>
+          <div class="opts"><button class="opt" data-a="1">✔ Certo</button><button class="opt" data-a="0">✘ Errado</button></div>
+        </div>
+        <div class="fb" id="fb"></div>
+        <div class="qf"><span class="streak">🔥 Ofensiva: <b id="stk">0</b></span><button class="next" id="nx">Próxima →</button></div>
+      </div>
+      <div class="result" id="rs">
+        <h3 id="rt"></h3>
+        <p id="rp"></p>
+        <a class="btn" href="#" data-cta="quiz">Continuar no reino <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= COMO FUNCIONA ================= -->
+<section class="sec">
+  <div class="wrap center">
+    <span class="eyebrow rv">Como funciona</span>
+    <h2 class="rv">Da primeira questão à liga mais alta</h2>
+    <p class="sub rv">Três passos. Nenhum manual de 40 páginas.</p>
+    <div class="steps">
+      <div class="step rv"><div class="n">1</div><h3>Crie sua conta</h3><p>Escolha seu nome de usuário e a carreira que você estuda. É a sua carreira que define a sua liga.</p></div>
+      <div class="step rv"><div class="n">2</div><h3>Resolva questões</h3><p>Questões de certo e errado com gabarito comentado, organizadas em cadernos e filtros do seu jeito.</p></div>
+      <div class="step rv"><div class="n">3</div><h3>Evolua no reino</h3><p>Ganhe XP e moedas, mantenha a ofensiva, cumpra missões e suba de liga contra quem estuda como você.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= RECURSOS ================= -->
+<section class="sec feat">
+  <div class="wrap center">
+    <span class="eyebrow rv">Tudo no mesmo reino</span>
+    <h2 class="rv">Estudo sério, com cara de jogo</h2>
+    <p class="sub rv">Cada detalhe foi pensado para você voltar amanhã. E depois de amanhã.</p>
+    <div class="grid" style="text-align:left">
+      <div class="fc hot rv"><div class="ic">✅</div><h3>Questões de certo e errado</h3><p>O formato mais cobrado, com gabarito comentado, comentários e espaço para suas anotações.</p></div>
+      <div class="fc rv"><div class="ic">🔥</div><h3>Ofensiva diária</h3><p>Estude todo dia e acenda a sua chama. Quanto maior a sequência, mais difícil de abandonar.</p></div>
+      <div class="fc rv"><div class="ic">🛡️</div><h3>Ligas por carreira</h3><p>Dispute posições com quem estuda para o mesmo objetivo que você e suba de liga semana após semana.</p></div>
+      <div class="fc rv"><div class="ic">⚔️</div><h3>Duelos</h3><p>Desafie outros estudantes e transforme a revisão em uma batalha em que você quer vencer.</p></div>
+      <div class="fc rv"><div class="ic">🎁</div><h3>Missões do mês</h3><p>Metas mensais com tema, de Carnaval ao Natal, e um presente para quem cumpre tudo.</p></div>
+      <div class="fc rv"><div class="ic">🪙</div><h3>Loja do reino</h3><p>Suas moedas viram recompensas: presentes, recursos e cursos para turbinar a jornada.</p></div>
+      <div class="fc rv"><div class="ic">📚</div><h3>Cadernos e filtros</h3><p>Monte cadernos, filtre por assunto e estude exatamente o que cai na sua prova.</p></div>
+      <div class="fc rv"><div class="ic">🏰</div><h3>Nosso Reino</h3><p>Um mundo medieval com história, personagens e lugares que ganham vida conforme você estuda.</p></div>
+      <div class="fc rv"><div class="ic">📱</div><h3>Feito para o celular</h3><p>Abra, resolva uma questão, feche. Estudar em 5 minutos também conta.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= O REINO ================= -->
+<section class="sec reino stars">
+  <div class="wrap center">
+    <span class="eyebrow rv">O reino de Pindorama</span>
+    <h2 class="rv">A ignorância ameaça o reino.<br>Só quem estuda pode salvá-lo.</h2>
+    <p class="sub rv">Conheça quem vai acompanhar você nessa jornada.</p>
+    <div class="chars">
+      <div class="ch rv"><div class="art"><svg class="blue-wizard-svg" viewBox="0 0 400 450" xmlns="http://www.w3.org/2000/svg" aria-label="Mago Memorium">
+          <defs>
+            <linearGradient id="blueSceneRobeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#13387c" />
+              <stop offset="50%" stop-color="#1d4ed8" />
+              <stop offset="100%" stop-color="#102a5c" />
+            </linearGradient>
+
+            <linearGradient id="blueSceneHatGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#2563eb" />
+              <stop offset="60%" stop-color="#1e40af" />
+              <stop offset="100%" stop-color="#172554" />
+            </linearGradient>
+
+            <radialGradient id="blueSceneOrbGrad" cx="40%" cy="40%" r="60%">
+              <stop offset="0%" stop-color="#ffffff" />
+              <stop offset="35%" stop-color="#7dd3fc" />
+              <stop offset="80%" stop-color="#0284c7" />
+              <stop offset="100%" stop-color="#0369a1" />
+            </radialGradient>
+
+            <polygon id="blue-scene-tiny-star" points="0,-6 1.8,-1.8 6,0 1.8,1.8 0,6 -1.8,1.8 -6,0 -1.8,-1.8" fill="#facc15" />
+          </defs>
+
+          <ellipse class="floor-shadow" cx="200" cy="415" rx="75" ry="12" fill="#05070c" />
+
+          <g class="wizard-body">
+            <path d="M135 200 L105 385 L295 385 L265 200 Z" fill="#0f234a" />
+            <path d="M145 195 L115 390 L285 390 L255 195 Z" fill="url(#blueSceneRobeGrad)" />
+
+            <path d="M175 215 L165 390" stroke="#102a5c" stroke-width="3" stroke-linecap="round" />
+            <path d="M225 215 L235 390" stroke="#102a5c" stroke-width="3" stroke-linecap="round" />
+            <path d="M165 195 L200 245 L235 195" fill="none" stroke="#eab308" stroke-width="4" stroke-linejoin="round" />
+
+            <rect x="136" y="275" width="128" height="14" rx="4" fill="#0f172a" />
+            <rect x="190" y="272" width="20" height="20" rx="3" fill="none" stroke="#facc15" stroke-width="3" />
+
+            <use href="#blue-scene-tiny-star" x="155" y="245" class="star-twinkle-1" transform="scale(0.9)" />
+            <use href="#blue-scene-tiny-star" x="242" y="240" class="star-twinkle-2" transform="scale(0.85)" />
+            <use href="#blue-scene-tiny-star" x="148" y="320" class="star-twinkle-3" transform="scale(1.1)" />
+            <use href="#blue-scene-tiny-star" x="182" y="345" class="star-twinkle-1" transform="scale(0.8)" />
+            <use href="#blue-scene-tiny-star" x="218" y="315" class="star-twinkle-2" transform="scale(1)" />
+            <use href="#blue-scene-tiny-star" x="252" y="355" class="star-twinkle-3" transform="scale(0.9)" />
+            <use href="#blue-scene-tiny-star" x="160" y="372" class="star-twinkle-2" transform="scale(0.75)" />
+            <use href="#blue-scene-tiny-star" x="235" y="375" class="star-twinkle-1" transform="scale(0.85)" />
+
+            <path d="M148 202 Q115 240 140 275 L162 265 Q148 240 165 215 Z" fill="#1e40af" />
+            <circle cx="152" cy="272" r="10" fill="#e2b49a" />
+
+            <path d="M252 202 Q285 225 292 250 L272 258 Q265 235 242 215 Z" fill="#1e40af" />
+            <circle cx="285" cy="252" r="10" fill="#e2b49a" />
+
+            <path d="M155 145 Q142 195 152 230 L248 230 Q258 195 245 145 Z" fill="#cbd5e1" />
+            <rect x="168" y="128" width="64" height="68" rx="28" fill="#e2b49a" />
+            <circle cx="166" cy="162" r="7" fill="#d4a083" />
+            <circle cx="234" cy="162" r="7" fill="#d4a083" />
+
+            <!-- Olhos com mesma animação de piscada -->
+            <g class="blue-eye-group">
+              <ellipse cx="185" cy="158" rx="6" ry="4" fill="#ffffff" />
+              <circle cx="186" cy="158" r="2.8" fill="#1e293b" />
+              <path
+                id="blueLeftEyelid"
+                d="M179 155 Q185 153.5 191 155"
+                fill="none"
+                stroke="#c68e70"
+                stroke-width="2.4"
+                stroke-linecap="round"
+              />
+
+              <ellipse cx="215" cy="158" rx="6" ry="4" fill="#ffffff" />
+              <circle cx="214" cy="158" r="2.8" fill="#1e293b" />
+              <path
+                id="blueRightEyelid"
+                d="M209 155 Q215 153.5 221 155"
+                fill="none"
+                stroke="#c68e70"
+                stroke-width="2.4"
+                stroke-linecap="round"
+              />
+            </g>
+
+            <!-- Sobrancelhas (alternam entre receptivas e franzidas/sérias) -->
+            <path
+              id="blueLeftBrow"
+              d="M175 146 Q184.5 142 193.5 146.5"
+              fill="none"
+              stroke="#94a3b8"
+              stroke-width="4"
+              stroke-linecap="round"
+            />
+            <path
+              id="blueRightBrow"
+              d="M225 146 Q215.5 142 206.5 146.5"
+              fill="none"
+              stroke="#94a3b8"
+              stroke-width="4"
+              stroke-linecap="round"
+            />
+            <!-- Ruga de expressão entre as sobrancelhas (visível no modo sério) -->
+            <path
+              id="blueBrowCrease"
+              d="M198 148 L198 154 M202 148 L202 154"
+              stroke="#b87d60"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              opacity="0"
+            />
+
+            <!-- Nariz definido -->
+            <path
+              id="blueNose"
+              d="M200 156 L197.5 169 Q200 171 202.5 170"
+              fill="none"
+              stroke="#b87d60"
+              stroke-width="2.4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+
+            <!-- Barba Longa -->
+            <path d="M168 172 Q165 225 200 265 Q235 225 232 172 Q215 185 200 185 Q185 185 168 172 Z" fill="#f1f5f9" />
+            <path d="M185 195 Q190 230 200 255 M215 195 Q210 230 200 255" fill="none" stroke="#cbd5e1" stroke-width="2" />
+
+            <!-- Bigode (alterna entre receptivo e caído/sério) -->
+            <path
+              id="blueMustache"
+              d="M178 180 Q189 175 200 178 Q211 175 222 180 Q211 184 200 180 Q189 184 178 180 Z"
+              fill="#e2e8f0"
+            />
+
+            <!-- Boca (alterna entre pequeno sorriso e linha firme/séria) -->
+            <path
+              class="blue-wizard-mouth"
+              id="blueWizardMouth"
+              d="M192.5 183.5 Q200 188.5 207.5 183.5"
+              fill="none"
+              stroke="#7c4d3b"
+              stroke-width="2.5"
+              stroke-linecap="round"
+            />
+
+            <g>
+              <ellipse cx="200" cy="134" rx="78" ry="16" fill="#172554" />
+              <ellipse cx="200" cy="132" rx="76" ry="14" fill="#1e40af" />
+              <path d="M148 132 L188 45 Q196 32 215 48 L242 72 L222 72 L252 132 Z" fill="url(#blueSceneHatGrad)" />
+              <path d="M151 124 Q200 134 249 124 L251 131 Q200 141 149 131 Z" fill="#eab308" />
+
+              <use href="#blue-scene-tiny-star" x="195" y="65" class="star-twinkle-2" transform="scale(0.85)" />
+              <use href="#blue-scene-tiny-star" x="178" y="95" class="star-twinkle-1" transform="scale(1)" />
+              <use href="#blue-scene-tiny-star" x="215" y="102" class="star-twinkle-3" transform="scale(0.9)" />
+              <use href="#blue-scene-tiny-star" x="196" y="114" class="star-twinkle-1" transform="scale(0.75)" />
+            </g>
+          </g>
+
+          <g class="staff-group">
+            <line x1="295" y1="175" x2="282" y2="395" stroke="#451a03" stroke-width="7" stroke-linecap="round" />
+            <line x1="294" y1="175" x2="281" y2="395" stroke="#78350f" stroke-width="3" stroke-linecap="round" />
+            <path d="M285 172 Q295 182 305 172" fill="none" stroke="#eab308" stroke-width="4" stroke-linecap="round" />
+            <circle class="orb-glow" cx="295" cy="155" r="22" fill="#38bdf8" opacity="0.4" />
+            <circle cx="295" cy="155" r="14" fill="url(#blueSceneOrbGrad)" />
+            <circle class="particle-1" cx="285" cy="135" r="2.5" fill="#fde047" />
+            <circle class="particle-2" cx="305" cy="140" r="2" fill="#7dd3fc" />
+            <circle class="particle-3" cx="295" cy="130" r="3" fill="#fef08a" />
+          </g>
+        </svg></div><h3>Mago Memorium</h3><span class="role g">SEU GUIA</span><p>Sábio e paciente. Ele explica, corrige e comemora cada acerto com você.</p></div>
+      <div class="ch rv"><div class="art"><svg class="queen-svg" viewBox="0 0 400 450" xmlns="http://www.w3.org/2000/svg" aria-label="Rainha">
+          <defs>
+            <linearGradient id="queenDressGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#991b1b" />
+              <stop offset="50%" stop-color="#e11d48" />
+              <stop offset="100%" stop-color="#991b1b" />
+            </linearGradient>
+
+            <linearGradient id="queenSkirtGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#be123c" />
+              <stop offset="70%" stop-color="#9f1239" />
+              <stop offset="100%" stop-color="#6b0f1a" />
+            </linearGradient>
+
+            <linearGradient id="delicateGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fef9c3" />
+              <stop offset="45%" stop-color="#facc15" />
+              <stop offset="85%" stop-color="#eab308" />
+              <stop offset="100%" stop-color="#a16207" />
+            </linearGradient>
+
+            <polygon id="gold-star" points="0,-6 1.8,-1.8 6,0 1.8,1.8 0,6 -1.8,1.8 -6,0 -1.8,-1.8" fill="#facc15" />
+          </defs>
+
+          <ellipse class="floor-shadow" cx="200" cy="415" rx="75" ry="12" fill="#05070c" />
+
+          <g class="queen-body">
+            <path d="M163 142 Q163 118 200 118 Q237 118 237 142 Q242 184 234 226 Q217 234 200 231 Q183 234 166 226 Q158 184 163 142 Z" fill="#090d16" />
+            <path d="M168 150 Q164 185 170 220" fill="none" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round" opacity="0.6" />
+            <path d="M232 150 Q236 185 230 220" fill="none" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round" opacity="0.6" />
+
+            <path d="M152 245 L112 390 L288 390 L248 245 Z" fill="url(#queenSkirtGrad)" />
+            <path d="M180 245 L166 390 L234 390 L220 245 Z" fill="#f8fafc" />
+            <path d="M180 245 L166 390" stroke="#e11d48" stroke-width="3" />
+            <path d="M220 245 L234 390" stroke="#e11d48" stroke-width="3" />
+            <path d="M200 250 L200 390" stroke="#eab308" stroke-width="2" stroke-dasharray="6 5" />
+
+            <path d="M158 196 L242 196 L248 250 Q200 264 152 250 Z" fill="url(#queenDressGrad)" />
+            <path d="M153 246 Q200 259 247 246 L248 254 Q200 267 152 254 Z" fill="#ffffff" />
+            <path d="M165 196 Q200 218 235 196" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" />
+            <path d="M114 380 L286 380 L288 390 L112 390 Z" fill="#ffffff" />
+            <path d="M113 377 L287 377" stroke="#eab308" stroke-width="2.5" />
+
+            <path d="M158 198 Q126 232 142 272 L162 264 Q152 236 168 212 Z" fill="#be123c" />
+            <path d="M140 266 L161 258 L164 265 L143 273 Z" fill="#ffffff" />
+            <circle cx="153" cy="272" r="8.5" fill="#e8beaa" />
+
+            <path d="M242 198 Q274 222 284 252 L265 259 Q257 234 232 212 Z" fill="#be123c" />
+            <path d="M264 253 L283 246 L285 253 L266 260 Z" fill="#ffffff" />
+            <circle cx="277" cy="256" r="8.5" fill="#e8beaa" />
+
+            <g>
+              <path d="M174 196 Q200 222 226 196" fill="none" stroke="url(#delicateGoldGrad)" stroke-width="3.5" stroke-linecap="round" />
+              <polygon points="200,208 205,215 200,222 195,215" fill="#fef08a" stroke="#a16207" stroke-width="1.2" />
+              <circle cx="200" cy="215" r="2.8" fill="#e11d48" />
+              <circle cx="187" cy="208" r="2.5" fill="#38bdf8" stroke="#0369a1" stroke-width="0.6" />
+              <circle cx="213" cy="208" r="2.5" fill="#38bdf8" stroke="#0369a1" stroke-width="0.6" />
+            </g>
+
+            <rect x="191" y="182" width="18" height="16" rx="6" fill="#e8beaa" />
+            <path d="M169 130 Q200 124 231 130 Q233 162 224 178 Q212 191 200 191 Q188 191 176 178 Q167 162 169 130 Z" fill="#e8beaa" />
+
+            <circle cx="168" cy="161" r="5.5" fill="#dfa990" />
+            <circle cx="232" cy="161" r="5.5" fill="#dfa990" />
+            <circle cx="168" cy="168" r="2.2" fill="#facc15" />
+            <circle cx="232" cy="168" r="2.2" fill="#facc15" />
+
+            <path d="M175 145 L194 151" fill="none" stroke="#111827" stroke-width="3" stroke-linecap="round" />
+            <path d="M225 145 L206 151" fill="none" stroke="#111827" stroke-width="3" stroke-linecap="round" />
+            <path d="M198 148 L198 153 M202 148 L202 153" stroke="#c48b72" stroke-width="1.4" stroke-linecap="round" />
+
+            <g class="queen-eye-group">
+              <ellipse cx="185" cy="157" rx="5.8" ry="3.8" fill="#ffffff" />
+              <circle cx="185.5" cy="157" r="2.9" fill="#0f172a" />
+              <circle cx="184.2" cy="155.8" r="1" fill="#ffffff" />
+              <path d="M179 155 L191 155.8" fill="none" stroke="#090d16" stroke-width="2.2" stroke-linecap="round" />
+
+              <ellipse cx="215" cy="157" rx="5.8" ry="3.8" fill="#ffffff" />
+              <circle cx="214.5" cy="157" r="2.9" fill="#0f172a" />
+              <circle cx="213.2" cy="155.8" r="1" fill="#ffffff" />
+              <path d="M209 155.8 L221 155" fill="none" stroke="#090d16" stroke-width="2.2" stroke-linecap="round" />
+            </g>
+
+            <path d="M200 156 L198.5 166 Q200 168 202.5 167" fill="none" stroke="#c48b72" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+
+            <g class="queen-mouth" id="queenMouth">
+              <path d="M192 177 Q200 175.5 208 177" fill="none" stroke="#9f1239" stroke-width="2.3" stroke-linecap="round" />
+              <path d="M194 179.5 Q200 178.5 206 179.5" fill="none" stroke="#e11d48" stroke-width="1.3" stroke-linecap="round" />
+            </g>
+
+            <path d="M168 134 Q182 126 196 136 Q182 138 174 156 Q168 150 168 134 Z" fill="#090d16" />
+            <path d="M232 134 Q218 126 204 136 Q218 138 226 156 Q232 150 232 134 Z" fill="#090d16" />
+
+            <g>
+              <path d="M168 130 Q200 124 232 130 L229 138 Q200 132 171 138 Z" fill="url(#delicateGoldGrad)" stroke="#a16207" stroke-width="1.5" />
+              <path d="M170 131 L165 103 L177 119 L185 95 L193 118 L200 89 L207 118 L215 95 L223 119 L235 103 L230 131 Z" fill="url(#delicateGoldGrad)" stroke="#a16207" stroke-width="1.4" stroke-linejoin="round" />
+              <path d="M170 126 Q177 116 183 126 Q189 114 195 126 Q200 112 205 126 Q211 114 217 126 Q223 116 230 126" fill="none" stroke="#fef9c3" stroke-width="1.2" />
+
+              <polygon points="200,82 203.2,86.5 200,91 196.8,86.5" fill="#ffffff" stroke="#38bdf8" stroke-width="0.85" />
+              <polygon points="185,89 187.5,92.8 185,96.5 182.5,92.8" fill="#e0f2fe" stroke="#38bdf8" stroke-width="0.75" />
+              <polygon points="215,89 217.5,92.8 215,96.5 212.5,92.8" fill="#e0f2fe" stroke="#38bdf8" stroke-width="0.75" />
+              <polygon points="165,97 167.2,100.3 165,103.5 162.8,100.3" fill="#e0f2fe" stroke="#38bdf8" stroke-width="0.75" />
+              <polygon points="235,97 237.2,100.3 235,103.5 232.8,100.3" fill="#e0f2fe" stroke="#38bdf8" stroke-width="0.75" />
+
+              <circle cx="179" cy="132" r="1.9" fill="#ffffff" />
+              <circle cx="190" cy="130.8" r="2.1" fill="#e0f2fe" />
+              <circle cx="200" cy="130.2" r="2.4" fill="#ffffff" />
+              <circle cx="210" cy="130.8" r="2.1" fill="#e0f2fe" />
+              <circle cx="221" cy="132" r="1.9" fill="#ffffff" />
+            </g>
+          </g>
+
+          <g class="wand-scepter-group">
+            <line x1="286" y1="196" x2="277" y2="365" stroke="#a16207" stroke-width="5" stroke-linecap="round" />
+            <line x1="285.7" y1="196" x2="276.7" y2="365" stroke="url(#delicateGoldGrad)" stroke-width="2.8" stroke-linecap="round" />
+
+            <path d="M279 194 Q286 202 293 194" fill="none" stroke="url(#delicateGoldGrad)" stroke-width="2.5" stroke-linecap="round" />
+            <circle cx="286" cy="180" r="10.5" fill="none" stroke="url(#delicateGoldGrad)" stroke-width="2.5" />
+
+            <polygon points="286,166 289,174 297,177 289,180 286,188 283,180 275,177 283,174" fill="#fef08a" stroke="#a16207" stroke-width="1" />
+            <polygon points="286,173 290,177 286,181 282,177" fill="#ffffff" />
+
+            <circle cx="277" cy="368" r="3" fill="#facc15" stroke="#a16207" stroke-width="1" />
+          </g>
+
+          <g>
+            <use href="#gold-star" x="110" y="165" class="star-twinkle-1" transform="scale(1)" />
+            <use href="#gold-star" x="272" y="118" class="star-twinkle-2" transform="scale(0.9)" />
+            <use href="#gold-star" x="96" y="265" class="star-twinkle-3" transform="scale(1.1)" />
+            <use href="#gold-star" x="318" y="235" class="star-twinkle-1" transform="scale(0.85)" />
+            <use href="#gold-star" x="116" y="340" class="star-twinkle-2" transform="scale(0.95)" />
+            <use href="#gold-star" x="312" y="325" class="star-twinkle-3" transform="scale(1)" />
+
+            <circle class="queen-particle-1" cx="118" cy="215" r="3" fill="#facc15" />
+            <circle class="queen-particle-2" cx="268" cy="185" r="2.5" fill="#fef08a" />
+            <circle class="queen-particle-3" cx="102" cy="305" r="3.2" fill="#eab308" />
+            <circle class="queen-particle-4" cx="315" cy="285" r="2.8" fill="#fde047" />
+          </g>
+        </svg></div><h3>Rainha Honesta</h3><span class="role g">A JUSTA</span><p>Governa com retidão e premia quem estuda com disciplina.</p></div>
+      <div class="ch rv"><div class="art"><svg class="king-svg" viewBox="0 0 400 450" xmlns="http://www.w3.org/2000/svg" aria-label="Rei corrupto">
+          <defs>
+            <linearGradient id="whiteRobeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#cbd5e1" />
+              <stop offset="50%" stop-color="#f8fafc" />
+              <stop offset="100%" stop-color="#cbd5e1" />
+            </linearGradient>
+
+            <linearGradient id="scarletCapeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#991b1b" />
+              <stop offset="50%" stop-color="#dc2626" />
+              <stop offset="100%" stop-color="#991b1b" />
+            </linearGradient>
+
+            <linearGradient id="royalGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fef08a" />
+              <stop offset="45%" stop-color="#eab308" />
+              <stop offset="85%" stop-color="#ca8a04" />
+              <stop offset="100%" stop-color="#854d0e" />
+            </linearGradient>
+
+            <polygon id="wine-star" points="0,-6 1.8,-1.8 6,0 1.8,1.8 0,6 -1.8,1.8 -6,0 -1.8,-1.8" fill="#6b0f1a" />
+          </defs>
+
+          <ellipse class="floor-shadow" cx="200" cy="415" rx="75" ry="12" fill="#05070c" />
+
+          <g class="king-body">
+            <path d="M132 198 L100 388 L300 388 L268 198 Z" fill="url(#scarletCapeGrad)" />
+            <path d="M101 382 L299 382 L300 388 L100 388 Z" fill="#eab308" />
+
+            <path d="M145 195 L115 390 L285 390 L255 195 Z" fill="url(#whiteRobeGrad)" />
+
+            <path d="M200 235 L200 390" stroke="#eab308" stroke-width="5" />
+            <path d="M175 225 L165 390" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round" />
+            <path d="M225 225 L235 390" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round" />
+            <path d="M116 380 L284 380 L285 390 L115 390 Z" fill="#eab308" />
+
+            <rect x="136" y="275" width="128" height="14" rx="4" fill="#ca8a04" />
+            <rect x="190" y="272" width="20" height="20" rx="3" fill="#fef08a" stroke="#854d0e" stroke-width="2.5" />
+            <circle cx="200" cy="282" r="3.5" fill="#dc2626" />
+
+            <path d="M148 202 Q115 240 140 275 L162 265 Q148 240 165 215 Z" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5" />
+            <path d="M138 269 L160 260 L163 266 L141 275 Z" fill="#eab308" />
+            <circle cx="152" cy="272" r="10" fill="#e2b49a" />
+
+            <path d="M252 202 Q285 225 292 250 L272 258 Q265 235 242 215 Z" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5" />
+            <path d="M271 252 L291 245 L293 251 L273 258 Z" fill="#eab308" />
+            <circle cx="285" cy="252" r="10" fill="#e2b49a" />
+
+            <path d="M136 196 Q155 190 186 212 L175 232 Q145 218 134 212 Z" fill="#dc2626" stroke="#991b1b" stroke-width="1.5" />
+            <path d="M264 196 Q245 190 214 212 L225 232 Q255 218 266 212 Z" fill="#dc2626" stroke="#991b1b" stroke-width="1.5" />
+            <path d="M136 196 Q155 190 186 212" fill="none" stroke="#eab308" stroke-width="3" stroke-linecap="round" />
+            <path d="M264 196 Q245 190 214 212" fill="none" stroke="#eab308" stroke-width="3" stroke-linecap="round" />
+
+            <circle cx="200" cy="218" r="12" fill="url(#royalGoldGrad)" stroke="#854d0e" stroke-width="2" />
+            <circle cx="200" cy="218" r="5" fill="#dc2626" />
+
+            <path d="M155 145 Q155 112 200 112 Q245 112 245 145 Q258 195 248 230 L152 230 Q142 195 155 145 Z" fill="#3b2314" />
+
+            <rect x="168" y="128" width="64" height="68" rx="28" fill="#e2b49a" />
+
+            <circle cx="166" cy="162" r="7" fill="#d4a083" />
+            <circle cx="234" cy="162" r="7" fill="#d4a083" />
+
+            <g class="king-eye-group">
+              <ellipse cx="185" cy="158" rx="6" ry="4" fill="#ffffff" />
+              <circle cx="186" cy="158" r="2.8" fill="#090d16" />
+              <path d="M178 155 L192 156" stroke="#c68e70" stroke-width="3" stroke-linecap="round" />
+
+              <ellipse cx="215" cy="158" rx="6" ry="4" fill="#ffffff" />
+              <circle cx="214" cy="158" r="2.8" fill="#090d16" />
+              <path d="M208 156 L222 155" stroke="#c68e70" stroke-width="3" stroke-linecap="round" />
+            </g>
+
+            <path d="M174 148 L194 153" stroke="#2c1810" stroke-width="4.5" stroke-linecap="round" />
+            <path d="M226 148 L206 153" stroke="#2c1810" stroke-width="4.5" stroke-linecap="round" />
+            <path d="M198 148 L198 154 M202 148 L202 154" stroke="#b87d60" stroke-width="1.5" stroke-linecap="round" />
+
+            <path d="M200 156 L197 170 L203 171" fill="none" stroke="#b87d60" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+
+            <path d="M168 172 Q168 205 200 222 Q232 205 232 172 Q215 184 200 184 Q185 184 168 172 Z" fill="#3b2314" />
+            <path d="M185 190 Q192 206 200 216 M215 190 Q208 206 200 216" fill="none" stroke="#26140a" stroke-width="2" />
+
+            <path d="M178 182 Q190 174 200 177 Q210 174 222 182 Q212 186 200 181 Q188 186 178 182 Z" fill="#4a2c18" />
+
+            <path
+              class="king-mouth"
+              id="kingMouth"
+              d="M192 185 Q200 183 208 185"
+              fill="none"
+              stroke="#7c4d3b"
+              stroke-width="2.5"
+              stroke-linecap="round"
+            />
+
+            <g>
+              <path d="M170 130 L174 96 L200 90 L226 96 L230 130 Z" fill="#7f1d1d" />
+              <path d="M164 134 L160 88 L178 108 L188 80 L200 105 L212 80 L222 108 L240 88 L236 134 Z" fill="url(#royalGoldGrad)" stroke="#854d0e" stroke-width="2" stroke-linejoin="round" />
+              <rect x="163" y="122" width="74" height="13" rx="3" fill="url(#royalGoldGrad)" stroke="#854d0e" stroke-width="2" />
+
+              <circle cx="160" cy="86" r="3.5" fill="#fef08a" stroke="#854d0e" stroke-width="1.2" />
+              <circle cx="188" cy="78" r="4" fill="#fef08a" stroke="#854d0e" stroke-width="1.2" />
+              <circle cx="212" cy="78" r="4" fill="#fef08a" stroke="#854d0e" stroke-width="1.2" />
+              <circle cx="240" cy="86" r="3.5" fill="#fef08a" stroke="#854d0e" stroke-width="1.2" />
+
+              <polygon points="200,123 205,128.5 200,134 195,128.5" fill="#dc2626" stroke="#450a0a" stroke-width="1" />
+              <circle cx="177" cy="128.5" r="3.5" fill="#dc2626" stroke="#450a0a" stroke-width="1" />
+              <circle cx="223" cy="128.5" r="3.5" fill="#dc2626" stroke="#450a0a" stroke-width="1" />
+              <circle cx="200" cy="112" r="3" fill="#dc2626" />
+
+              <polygon points="188,125 190.5,128.5 188,132 185.5,128.5" fill="#e0f2fe" stroke="#38bdf8" stroke-width="0.6" />
+              <polygon points="212,125 214.5,128.5 212,132 209.5,128.5" fill="#e0f2fe" stroke="#38bdf8" stroke-width="0.6" />
+              <polygon points="168,126 170,128.5 168,131 166,128.5" fill="#e0f2fe" stroke="#38bdf8" stroke-width="0.6" />
+              <polygon points="232,126 234,128.5 232,131 230,128.5" fill="#e0f2fe" stroke="#38bdf8" stroke-width="0.6" />
+            </g>
+          </g>
+
+          <g class="scepter-group">
+            <line x1="295" y1="175" x2="282" y2="395" stroke="#854d0e" stroke-width="7.5" stroke-linecap="round" />
+            <line x1="294.5" y1="175" x2="281.5" y2="395" stroke="url(#royalGoldGrad)" stroke-width="4.5" stroke-linecap="round" />
+
+            <rect x="288" y="210" width="11" height="5" rx="2" fill="#fef08a" stroke="#854d0e" stroke-width="1" transform="rotate(3 293 212)" />
+            <rect x="284" y="290" width="11" height="5" rx="2" fill="#fef08a" stroke="#854d0e" stroke-width="1" transform="rotate(3 289 292)" />
+
+            <path d="M281 174 Q295 186 309 174 L305 164 L295 170 L285 164 Z" fill="url(#royalGoldGrad)" stroke="#854d0e" stroke-width="1.5" stroke-linejoin="round" />
+            <circle cx="295" cy="153" r="15" fill="none" stroke="url(#royalGoldGrad)" stroke-width="4" />
+            <polygon points="295,127 299,137 295,140 291,137" fill="url(#royalGoldGrad)" stroke="#854d0e" stroke-width="1" />
+
+            <polygon points="295,143 303,153 295,163 287,153" fill="#b91c1c" stroke="#450a0a" stroke-width="1.5" />
+            <circle cx="280" cy="153" r="3" fill="#0284c7" stroke="#0f172a" stroke-width="0.8" />
+            <circle cx="310" cy="153" r="3" fill="#0284c7" stroke="#0f172a" stroke-width="0.8" />
+            <polygon points="295,167 298,170 295,173 292,170" fill="#e0f2fe" stroke="#0369a1" stroke-width="0.7" />
+          </g>
+
+          <g>
+            <use href="#wine-star" x="108" y="165" class="star-twinkle-1" transform="scale(1)" />
+            <use href="#wine-star" x="275" y="115" class="star-twinkle-2" transform="scale(0.9)" />
+            <use href="#wine-star" x="95" y="265" class="star-twinkle-3" transform="scale(1.1)" />
+            <use href="#wine-star" x="322" y="235" class="star-twinkle-1" transform="scale(0.85)" />
+            <use href="#wine-star" x="115" y="340" class="star-twinkle-2" transform="scale(0.95)" />
+            <use href="#wine-star" x="315" y="325" class="star-twinkle-3" transform="scale(1)" />
+
+            <circle class="king-particle-1" cx="118" cy="215" r="3" fill="#6b0f1a" />
+            <circle class="king-particle-2" cx="268" cy="185" r="2.5" fill="#881337" />
+            <circle class="king-particle-3" cx="102" cy="305" r="3.2" fill="#58111a" />
+            <circle class="king-particle-4" cx="318" cy="285" r="2.8" fill="#6b0f1a" />
+          </g>
+        </svg></div><h3>Rei Corruptus</h3><span class="role v">O CORRUPTO</span><p>Prefere atalhos e favores. Cada questão que você acerta o enfurece.</p></div>
+      <div class="ch rv"><div class="art"><svg class="dark-wizard-svg" viewBox="0 0 400 450" xmlns="http://www.w3.org/2000/svg" aria-label="Feiticeiro maligno">
+          <defs>
+            <linearGradient id="robeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#58111a" />
+              <stop offset="50%" stop-color="#b91c1c" />
+              <stop offset="100%" stop-color="#450a0a" />
+            </linearGradient>
+
+            <linearGradient id="darkHatGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#dc2626" />
+              <stop offset="60%" stop-color="#991b1b" />
+              <stop offset="100%" stop-color="#450a0a" />
+            </linearGradient>
+
+            <radialGradient id="orbGrad" cx="40%" cy="40%" r="60%">
+              <stop offset="0%" stop-color="#fecaca" />
+              <stop offset="35%" stop-color="#ef4444" />
+              <stop offset="80%" stop-color="#991b1b" />
+              <stop offset="100%" stop-color="#450a0a" />
+            </radialGradient>
+
+            <polygon id="dark-tiny-star" points="0,-6 1.8,-1.8 6,0 1.8,1.8 0,6 -1.8,1.8 -6,0 -1.8,-1.8" fill="#7f1d1d" />
+          </defs>
+
+          <ellipse class="floor-shadow" cx="200" cy="415" rx="75" ry="12" fill="#05070c" />
+
+          <g class="wizard-body">
+            <path d="M135 200 L105 385 L295 385 L265 200 Z" fill="#3b070c" />
+            <path d="M145 195 L115 390 L285 390 L255 195 Z" fill="url(#robeGrad)" />
+
+            <path d="M175 215 L165 390" stroke="#450a0a" stroke-width="3" stroke-linecap="round" />
+            <path d="M225 215 L235 390" stroke="#450a0a" stroke-width="3" stroke-linecap="round" />
+            <path d="M165 195 L200 245 L235 195" fill="none" stroke="#eab308" stroke-width="4" stroke-linejoin="round" />
+
+            <rect x="136" y="275" width="128" height="14" rx="4" fill="#0f172a" />
+            <rect x="190" y="272" width="20" height="20" rx="3" fill="none" stroke="#facc15" stroke-width="3" />
+
+            <use href="#dark-tiny-star" x="155" y="245" class="star-twinkle-1" />
+            <use href="#dark-tiny-star" x="242" y="240" class="star-twinkle-2" />
+            <use href="#dark-tiny-star" x="148" y="320" class="star-twinkle-3" />
+            <use href="#dark-tiny-star" x="182" y="345" class="star-twinkle-1" />
+            <use href="#dark-tiny-star" x="218" y="315" class="star-twinkle-2" />
+            <use href="#dark-tiny-star" x="252" y="355" class="star-twinkle-3" />
+            <use href="#dark-tiny-star" x="160" y="372" class="star-twinkle-2" />
+            <use href="#dark-tiny-star" x="235" y="375" class="star-twinkle-1" />
+
+            <path d="M148 202 Q115 240 140 275 L162 265 Q148 240 165 215 Z" fill="#991b1b" />
+            <circle cx="152" cy="272" r="10" fill="#e2b49a" />
+
+            <path d="M252 202 Q285 225 292 250 L272 258 Q265 235 242 215 Z" fill="#991b1b" />
+            <circle cx="285" cy="252" r="10" fill="#e2b49a" />
+
+            <path d="M155 145 Q142 195 152 230 L248 230 Q258 195 245 145 Z" fill="#111827" />
+            <rect x="168" y="128" width="64" height="68" rx="28" fill="#e2b49a" />
+            <circle cx="166" cy="162" r="7" fill="#d4a083" />
+            <circle cx="234" cy="162" r="7" fill="#d4a083" />
+
+            <g class="dark-eye-group">
+              <ellipse cx="185" cy="158" rx="6" ry="4" fill="#ffffff" />
+              <circle cx="186" cy="158" r="2.8" fill="#dc2626" />
+              <path d="M178 155 L192 156" stroke="#c68e70" stroke-width="3" stroke-linecap="round" />
+
+              <ellipse cx="215" cy="158" rx="6" ry="4" fill="#ffffff" />
+              <circle cx="214" cy="158" r="2.8" fill="#dc2626" />
+              <path d="M208 156 L222 155" stroke="#c68e70" stroke-width="3" stroke-linecap="round" />
+            </g>
+
+            <path d="M174 148 L194 153" stroke="#18181b" stroke-width="4.5" stroke-linecap="round" />
+            <path d="M226 148 L206 153" stroke="#18181b" stroke-width="4.5" stroke-linecap="round" />
+            <path d="M198 148 L198 154 M202 148 L202 154" stroke="#b87d60" stroke-width="1.5" stroke-linecap="round" />
+
+            <path d="M200 156 L197 170 L203 171" fill="none" stroke="#b87d60" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+
+            <path d="M168 172 Q165 225 200 265 Q235 225 232 172 Q215 185 200 185 Q185 185 168 172 Z" fill="#090d16" />
+            <path d="M185 195 Q190 230 200 255 M215 195 Q210 230 200 255" fill="none" stroke="#1f2937" stroke-width="2" />
+
+            <path d="M178 182 Q190 174 200 177 Q210 174 222 182 Q212 186 200 181 Q188 186 178 182 Z" fill="#111827" />
+            <path
+              class="dark-wizard-mouth"
+              id="darkWizardMouth"
+              d="M192 185 Q200 183 208 185"
+              fill="none"
+              stroke="#7c4d3b"
+              stroke-width="2.5"
+              stroke-linecap="round"
+            />
+
+            <g>
+              <ellipse cx="200" cy="134" rx="78" ry="16" fill="#450a0a" />
+              <ellipse cx="200" cy="132" rx="76" ry="14" fill="#991b1b" />
+              <path d="M148 132 L188 45 Q196 32 215 48 L242 72 L222 72 L252 132 Z" fill="url(#darkHatGrad)" />
+              <path d="M151 124 Q200 134 249 124 L251 131 Q200 141 149 131 Z" fill="#eab308" />
+
+              <use href="#dark-tiny-star" x="195" y="65" class="star-twinkle-2" />
+              <use href="#dark-tiny-star" x="178" y="95" class="star-twinkle-1" />
+              <use href="#dark-tiny-star" x="215" y="102" class="star-twinkle-3" />
+              <use href="#dark-tiny-star" x="196" y="114" class="star-twinkle-1" />
+            </g>
+          </g>
+
+          <g class="staff-group">
+            <line x1="295" y1="175" x2="282" y2="395" stroke="#451a03" stroke-width="7" stroke-linecap="round" />
+            <line x1="294" y1="175" x2="281" y2="395" stroke="#78350f" stroke-width="3" stroke-linecap="round" />
+            <path d="M285 172 Q295 182 305 172" fill="none" stroke="#eab308" stroke-width="4" stroke-linecap="round" />
+            <circle class="orb-glow" cx="295" cy="155" r="22" fill="#ef4444" opacity="0.4" />
+            <circle cx="295" cy="155" r="14" fill="url(#orbGrad)" />
+            <circle class="particle-1" cx="285" cy="135" r="2.5" fill="#f87171" />
+            <circle class="particle-2" cx="305" cy="140" r="2" fill="#fca5a5" />
+            <circle class="particle-3" cx="295" cy="130" r="3" fill="#dc2626" />
+          </g>
+        </svg></div><h3>Supremo Feiticeiro Ignorantus</h3><span class="role v">O GRANDE VILÃO</span><p>Alimenta-se do desânimo e do esquecimento. Só o estudo constante o derrota.</p></div>
+    </div>
+    <p class="story rv">Cada questão é um golpe contra a ignorância. <span class="gold">Você está pronto para lutar?</span></p>
+  </div>
+</section>
+
+<!-- ================= MISSÕES MENSAIS ================= -->
+<section class="sec">
+  <div class="wrap center">
+    <span class="eyebrow rv">Uma aventura nova todo mês</span>
+    <h2 class="rv">Missões temáticas para nunca cair na rotina</h2>
+    <p class="sub rv">Metas de questões, ofensiva e duelos ou cursos, e um presente esperando quem cumprir tudo.</p>
+    <div class="months rv">
+      <span class="mo">🎆 Ano Novo</span><span class="mo">🎭 Carnaval</span><span class="mo">💜 Dia da Mulher</span><span class="mo">🐰 Páscoa</span>
+      <span class="mo">👑 Orgulho da Mamãe</span><span class="mo">💘 Namorados</span><span class="mo">🏖️ Férias</span><span class="mo">🛡️ Orgulho do Papai</span>
+      <span class="mo">🌸 Primavera</span><span class="mo">🎀 Outubro Rosa</span><span class="mo">💙 Novembro Azul</span><span class="mo">🎄 Natalina</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= COMPARAÇÃO ================= -->
+<section class="sec feat">
+  <div class="wrap">
+    <div class="center">
+      <span class="eyebrow rv">Por que é diferente</span>
+      <h2 class="rv">Estudar sempre foi pesado. Não precisa ser.</h2>
+    </div>
+    <div class="cmp">
+      <div class="col rv"><h3>Do jeito comum</h3>
+        <ul><li>Você abre o material por obrigação e fecha na primeira distração</li><li>Perde a sequência e não volta mais</li><li>Estuda sozinho, sem ninguém para te cobrar</li><li>Não vê o próprio progresso</li><li>Revisar é a parte mais chata</li></ul></div>
+      <div class="col yes rv"><h3>No Juridiquiz</h3>
+        <ul><li>Cada questão rende XP, moedas e um motivo para a próxima</li><li>A ofensiva diária cria o hábito sem você perceber</li><li>Ligas e duelos colocam a motivação do seu lado</li><li>Você enxerga a evolução em missões, ligas e conquistas</li><li>Revisar vira desafio, não castigo</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="sec">
+  <div class="wrap">
+    <div class="center"><span class="eyebrow rv">Dúvidas</span><h2 class="rv">Perguntas frequentes</h2></div>
+    <div class="faq">
+      <details class="rv"><summary>Para quem é o Juridiquiz?</summary><p>Para concurseiros e estudantes de Direito que querem praticar com questões todos os dias e manter a constância sem sofrimento.</p></details>
+      <details class="rv"><summary>Funciona no celular?</summary><p>Sim. O reino foi pensado para o celular: você resolve uma questão em segundos, no ônibus, na fila ou no intervalo.</p></details>
+      <details class="rv"><summary>Como eu começo?</summary><p>Crie sua conta, escolha seu nome de usuário e a carreira que você estuda. Em seguida já pode resolver sua primeira questão.</p></details>
+      <details class="rv"><summary>Preciso entender de jogos?</summary><p>Não. Se você sabe responder “certo” ou “errado”, já sabe jogar. O resto o Mago Memorium explica no caminho.</p></details>
+      <details class="rv"><summary>O que eu ganho cumprindo as missões?</summary><p>Moedas, XP e o presente do mês, que você pode usar na Loja do reino.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CTA FINAL ================= -->
+<section class="final stars">
+  <div class="wrap">
+    <div class="mg" aria-hidden="true"><svg class="blue-wizard-svg" viewBox="0 0 400 450" xmlns="http://www.w3.org/2000/svg" aria-label="Mago Memorium">
+          <defs>
+            <linearGradient id="blueSceneRobeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#13387c" />
+              <stop offset="50%" stop-color="#1d4ed8" />
+              <stop offset="100%" stop-color="#102a5c" />
+            </linearGradient>
+
+            <linearGradient id="blueSceneHatGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#2563eb" />
+              <stop offset="60%" stop-color="#1e40af" />
+              <stop offset="100%" stop-color="#172554" />
+            </linearGradient>
+
+            <radialGradient id="blueSceneOrbGrad" cx="40%" cy="40%" r="60%">
+              <stop offset="0%" stop-color="#ffffff" />
+              <stop offset="35%" stop-color="#7dd3fc" />
+              <stop offset="80%" stop-color="#0284c7" />
+              <stop offset="100%" stop-color="#0369a1" />
+            </radialGradient>
+
+            <polygon id="blue-scene-tiny-star" points="0,-6 1.8,-1.8 6,0 1.8,1.8 0,6 -1.8,1.8 -6,0 -1.8,-1.8" fill="#facc15" />
+          </defs>
+
+          <ellipse class="floor-shadow" cx="200" cy="415" rx="75" ry="12" fill="#05070c" />
+
+          <g class="wizard-body">
+            <path d="M135 200 L105 385 L295 385 L265 200 Z" fill="#0f234a" />
+            <path d="M145 195 L115 390 L285 390 L255 195 Z" fill="url(#blueSceneRobeGrad)" />
+
+            <path d="M175 215 L165 390" stroke="#102a5c" stroke-width="3" stroke-linecap="round" />
+            <path d="M225 215 L235 390" stroke="#102a5c" stroke-width="3" stroke-linecap="round" />
+            <path d="M165 195 L200 245 L235 195" fill="none" stroke="#eab308" stroke-width="4" stroke-linejoin="round" />
+
+            <rect x="136" y="275" width="128" height="14" rx="4" fill="#0f172a" />
+            <rect x="190" y="272" width="20" height="20" rx="3" fill="none" stroke="#facc15" stroke-width="3" />
+
+            <use href="#blue-scene-tiny-star" x="155" y="245" class="star-twinkle-1" transform="scale(0.9)" />
+            <use href="#blue-scene-tiny-star" x="242" y="240" class="star-twinkle-2" transform="scale(0.85)" />
+            <use href="#blue-scene-tiny-star" x="148" y="320" class="star-twinkle-3" transform="scale(1.1)" />
+            <use href="#blue-scene-tiny-star" x="182" y="345" class="star-twinkle-1" transform="scale(0.8)" />
+            <use href="#blue-scene-tiny-star" x="218" y="315" class="star-twinkle-2" transform="scale(1)" />
+            <use href="#blue-scene-tiny-star" x="252" y="355" class="star-twinkle-3" transform="scale(0.9)" />
+            <use href="#blue-scene-tiny-star" x="160" y="372" class="star-twinkle-2" transform="scale(0.75)" />
+            <use href="#blue-scene-tiny-star" x="235" y="375" class="star-twinkle-1" transform="scale(0.85)" />
+
+            <path d="M148 202 Q115 240 140 275 L162 265 Q148 240 165 215 Z" fill="#1e40af" />
+            <circle cx="152" cy="272" r="10" fill="#e2b49a" />
+
+            <path d="M252 202 Q285 225 292 250 L272 258 Q265 235 242 215 Z" fill="#1e40af" />
+            <circle cx="285" cy="252" r="10" fill="#e2b49a" />
+
+            <path d="M155 145 Q142 195 152 230 L248 230 Q258 195 245 145 Z" fill="#cbd5e1" />
+            <rect x="168" y="128" width="64" height="68" rx="28" fill="#e2b49a" />
+            <circle cx="166" cy="162" r="7" fill="#d4a083" />
+            <circle cx="234" cy="162" r="7" fill="#d4a083" />
+
+            <!-- Olhos com mesma animação de piscada -->
+            <g class="blue-eye-group">
+              <ellipse cx="185" cy="158" rx="6" ry="4" fill="#ffffff" />
+              <circle cx="186" cy="158" r="2.8" fill="#1e293b" />
+              <path
+                id="blueLeftEyelid"
+                d="M179 155 Q185 153.5 191 155"
+                fill="none"
+                stroke="#c68e70"
+                stroke-width="2.4"
+                stroke-linecap="round"
+              />
+
+              <ellipse cx="215" cy="158" rx="6" ry="4" fill="#ffffff" />
+              <circle cx="214" cy="158" r="2.8" fill="#1e293b" />
+              <path
+                id="blueRightEyelid"
+                d="M209 155 Q215 153.5 221 155"
+                fill="none"
+                stroke="#c68e70"
+                stroke-width="2.4"
+                stroke-linecap="round"
+              />
+            </g>
+
+            <!-- Sobrancelhas (alternam entre receptivas e franzidas/sérias) -->
+            <path
+              id="blueLeftBrow"
+              d="M175 146 Q184.5 142 193.5 146.5"
+              fill="none"
+              stroke="#94a3b8"
+              stroke-width="4"
+              stroke-linecap="round"
+            />
+            <path
+              id="blueRightBrow"
+              d="M225 146 Q215.5 142 206.5 146.5"
+              fill="none"
+              stroke="#94a3b8"
+              stroke-width="4"
+              stroke-linecap="round"
+            />
+            <!-- Ruga de expressão entre as sobrancelhas (visível no modo sério) -->
+            <path
+              id="blueBrowCrease"
+              d="M198 148 L198 154 M202 148 L202 154"
+              stroke="#b87d60"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              opacity="0"
+            />
+
+            <!-- Nariz definido -->
+            <path
+              id="blueNose"
+              d="M200 156 L197.5 169 Q200 171 202.5 170"
+              fill="none"
+              stroke="#b87d60"
+              stroke-width="2.4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+
+            <!-- Barba Longa -->
+            <path d="M168 172 Q165 225 200 265 Q235 225 232 172 Q215 185 200 185 Q185 185 168 172 Z" fill="#f1f5f9" />
+            <path d="M185 195 Q190 230 200 255 M215 195 Q210 230 200 255" fill="none" stroke="#cbd5e1" stroke-width="2" />
+
+            <!-- Bigode (alterna entre receptivo e caído/sério) -->
+            <path
+              id="blueMustache"
+              d="M178 180 Q189 175 200 178 Q211 175 222 180 Q211 184 200 180 Q189 184 178 180 Z"
+              fill="#e2e8f0"
+            />
+
+            <!-- Boca (alterna entre pequeno sorriso e linha firme/séria) -->
+            <path
+              class="blue-wizard-mouth"
+              id="blueWizardMouth"
+              d="M192.5 183.5 Q200 188.5 207.5 183.5"
+              fill="none"
+              stroke="#7c4d3b"
+              stroke-width="2.5"
+              stroke-linecap="round"
+            />
+
+            <g>
+              <ellipse cx="200" cy="134" rx="78" ry="16" fill="#172554" />
+              <ellipse cx="200" cy="132" rx="76" ry="14" fill="#1e40af" />
+              <path d="M148 132 L188 45 Q196 32 215 48 L242 72 L222 72 L252 132 Z" fill="url(#blueSceneHatGrad)" />
+              <path d="M151 124 Q200 134 249 124 L251 131 Q200 141 149 131 Z" fill="#eab308" />
+
+              <use href="#blue-scene-tiny-star" x="195" y="65" class="star-twinkle-2" transform="scale(0.85)" />
+              <use href="#blue-scene-tiny-star" x="178" y="95" class="star-twinkle-1" transform="scale(1)" />
+              <use href="#blue-scene-tiny-star" x="215" y="102" class="star-twinkle-3" transform="scale(0.9)" />
+              <use href="#blue-scene-tiny-star" x="196" y="114" class="star-twinkle-1" transform="scale(0.75)" />
+            </g>
+          </g>
+
+          <g class="staff-group">
+            <line x1="295" y1="175" x2="282" y2="395" stroke="#451a03" stroke-width="7" stroke-linecap="round" />
+            <line x1="294" y1="175" x2="281" y2="395" stroke="#78350f" stroke-width="3" stroke-linecap="round" />
+            <path d="M285 172 Q295 182 305 172" fill="none" stroke="#eab308" stroke-width="4" stroke-linecap="round" />
+            <circle class="orb-glow" cx="295" cy="155" r="22" fill="#38bdf8" opacity="0.4" />
+            <circle cx="295" cy="155" r="14" fill="url(#blueSceneOrbGrad)" />
+            <circle class="particle-1" cx="285" cy="135" r="2.5" fill="#fde047" />
+            <circle class="particle-2" cx="305" cy="140" r="2" fill="#7dd3fc" />
+            <circle class="particle-3" cx="295" cy="130" r="3" fill="#fef08a" />
+          </g>
+        </svg></div>
+    <h2 class="rv">Sua jornada começa agora.</h2>
+    <p class="rv">O reino precisa de quem estuda todo dia. A próxima questão já está esperando por você.</p>
+    <a class="btn big rv" href="#" data-cta="final">Criar minha conta <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <p class="mini rv">Leva menos de um minuto.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap"><span class="wm" style="font-size:22px">JURIDI<b>QUIZ</b></span><p style="margin-top:10px"><a href="#">Termos de Uso</a>·<a href="#">Política de Privacidade</a>·<a href="#">Contato</a></p><p style="margin-top:8px">© Juridiquiz. Estudar por questões pode ser mágico.</p></div>
+</footer>
+
+<div class="sticky" id="sticky"><a class="btn" href="#" data-cta="sticky">Começar minha jornada</a></div>
+
+<script>
+/* destino dos botões: na versão final apontará para /entrar/ (juridiquiz.github.io/entrar/) */
+const CTA_URL='#';
+document.querySelectorAll('[data-cta]').forEach(a=>a.addEventListener('click',e=>{
+  if(CTA_URL==='#'){e.preventDefault();return}
+  /* [CAMPANHA] disparar evento de conversão do Pixel aqui, p.ex. fbq('track','Lead') */
+  a.href=CTA_URL;
+}));
+
+/* revelar ao rolar */
+(function(){
+  const els=[...document.querySelectorAll('.rv')];
+  if(!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'));return}
+  const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{threshold:.12});
+  els.forEach((e,i)=>{e.style.transitionDelay=(i%3)*70+'ms';io.observe(e)});
+})();
+
+/* barra fixa no celular depois do hero */
+(function(){
+  const s=document.getElementById('sticky'),h=document.querySelector('.hero');
+  function f(){s.classList.toggle('show',h.getBoundingClientRect().bottom<80)}
+  addEventListener('scroll',f,{passive:true});f();
+})();
+
+/* mini-quiz */
+(function(){
+  const Q=[
+   {t:'A casa é asilo inviolável do indivíduo, ninguém nela podendo penetrar sem consentimento do morador, salvo em caso de flagrante delito ou desastre, ou para prestar socorro, ou, durante o dia, por determinação judicial.',a:1,c:'Art. 5º, XI, da Constituição Federal: a regra da inviolabilidade do domicílio tem exatamente essas exceções.'},
+   {t:'Na Constituição Federal de 1988, a pena de morte é vedada em qualquer hipótese, sem nenhuma exceção.',a:0,c:'Art. 5º, XLVII, “a”: é admitida a pena de morte em caso de guerra declarada, nos termos do art. 84, XIX.'},
+   {t:'Ninguém será considerado culpado até o trânsito em julgado de sentença penal condenatória.',a:1,c:'Art. 5º, LVII, da Constituição Federal: é o princípio da presunção de não culpabilidade.'}
+  ];
+  let i=0,hits=0,streak=0,locked=false;
+  const $=id=>document.getElementById(id),opts=[...document.querySelectorAll('.opt')],dots=[...$('qd').children];
+  function show(){
+    locked=false;$('qn').textContent=i+1;$('qt').textContent=Q[i].t;$('fb').className='fb';$('nx').classList.remove('show');
+    opts.forEach(o=>{o.disabled=false;o.className='opt'});
+    dots.forEach((d,k)=>{if(k===i)d.classList.add('on')});
+  }
+  opts.forEach(o=>o.addEventListener('click',()=>{
+    if(locked)return;locked=true;
+    const ok=+o.dataset.a===Q[i].a;
+    opts.forEach(x=>{x.disabled=true;if(+x.dataset.a===Q[i].a)x.classList.add('ok')});
+    if(!ok)o.classList.add('no');
+    if(ok){hits++;streak++}else streak=0;
+    $('stk').textContent=streak;
+    dots[i].className=ok?'ok':'no';
+    const fb=$('fb');fb.className='fb show '+(ok?'ok':'no');
+    fb.innerHTML='<strong>'+(ok?'Acertou! +10 XP 🪙':'Quase! O Mago Memorium explica:')+'</strong>'+Q[i].c;
+    $('nx').textContent=i<Q.length-1?'Próxima →':'Ver resultado →';$('nx').classList.add('show');
+  }));
+  $('nx').addEventListener('click',()=>{
+    if(i<Q.length-1){i++;show();return}
+    $('qbody').style.display='none';
+    const r=$('rs');r.classList.add('show');
+    const xp=hits*10;
+    $('rt').textContent=hits===3?'Perfeito! 3 de 3 🎉':hits+' de 3 acertos';
+    $('rp').textContent='Você ganhou '+xp+' XP em 30 segundos. Imagine uma semana inteira de ofensiva no reino.';
+  });
+  show();
+})();
+</script>
+</body>
+</html>
